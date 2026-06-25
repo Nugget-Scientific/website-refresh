@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nugget Scientific — Liquid Handler Service &amp; Support</title>
+<link rel="icon" href="assets/logo-color.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Saira:wght@300;400;500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:#0E1215;}
+  a{text-decoration:none;}
+  img{max-width:100%;}
+  .burger{display:none;}
+  @media (max-width:960px){
+    .nav{display:none !important;}
+    .burger{display:inline-flex !important;}
+    .hero{grid-template-columns:1fr !important;gap:38px !important;}
+    .about{grid-template-columns:1fr !important;gap:30px !important;}
+    .svc{grid-template-columns:1fr 1fr !important;}
+    .h1{font-size:48px !important;}
+    .media{height:280px !important;}
+    .foot{grid-template-columns:1fr 1fr !important;}
+    .erow{grid-template-columns:1fr auto !important;gap:18px !important;}
+    .erow-spec{display:none !important;}
+    .erow-idx{display:none !important;}
+  }
+  @media (max-width:760px){
+    .hero-pad{padding-top:50px !important;padding-bottom:50px !important;}
+    .h1{font-size:40px !important;}
+    .marq{gap:14px 26px !important;}
+  }
+  @media (max-width:640px){
+    .px{padding-left:22px !important;padding-right:22px !important;}
+    .foot{grid-template-columns:1fr !important;gap:26px !important;}
+    .foot-bottom{flex-direction:column !important;gap:8px !important;}
+    .hdr{padding-left:20px !important;padding-right:20px !important;}
+    .hdr-phone{display:none !important;}
+    .svc{grid-template-columns:1fr !important;}
+    .h2{font-size:30px !important;}
+    .cta-h{font-size:32px !important;}
+    .hero-cta{flex-direction:column !important;align-items:stretch !important;}
+    .hero-cta a{width:100% !important;justify-content:center !important;}
+    .marq{flex-direction:column !important;align-items:flex-start !important;}
+  }
+  @media (max-width:420px){ .h1{font-size:34px !important;} }
+</style>
+</head>
+<body>
+
+<div style="max-width:1440px;margin:0 auto;background:#0E1215;font-family:'IBM Plex Sans',sans-serif;color:#E8ECEF;overflow:hidden;">
+
+  <!-- Top bar -->
+  <div class="hdr" style="position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:18px 64px;border-bottom:1px solid #20262C;background:rgba(14,18,21,.86);backdrop-filter:blur(8px);">
+    <img src="assets/logo-white.png" alt="Nugget Scientific" style="height:46px;width:auto;display:block;">
+    <div class="nav" style="display:flex;align-items:center;gap:36px;">
+      <a href="#" style="font-size:15px;font-weight:500;color:#B6BEC5;">Services</a>
+      <a href="#" style="font-size:15px;font-weight:500;color:#B6BEC5;">Inventory</a>
+      <a href="#" style="font-size:15px;font-weight:500;color:#B6BEC5;">About</a>
+      <a href="#" style="font-size:15px;font-weight:500;color:#B6BEC5;">Where We Serve</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:18px;">
+      <a class="hdr-phone" href="tel:7134962233" style="font-family:'IBM Plex Mono',monospace;font-size:14px;font-weight:500;color:#E8ECEF;">(713) 496-2233</a>
+      <a href="#" style="display:inline-flex;align-items:center;background:#38B6E4;color:#06121A;font-size:14px;font-weight:700;padding:12px 22px;border-radius:4px;">Request Service</a>
+      <button class="burger" onclick="toggleMenu()" aria-label="Menu" style="flex-direction:column;justify-content:center;gap:5px;width:42px;height:42px;border:1px solid #2A3138;background:#161B20;border-radius:8px;cursor:pointer;padding:0;align-items:center;">
+        <span style="width:18px;height:2px;background:#E8ECEF;border-radius:2px;"></span>
+        <span style="width:18px;height:2px;background:#E8ECEF;border-radius:2px;"></span>
+        <span style="width:18px;height:2px;background:#E8ECEF;border-radius:2px;"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" style="display:none;">
+    <div style="border-bottom:1px solid #20262C;background:#101418;padding:14px 22px 22px;display:flex;flex-direction:column;gap:4px;">
+      <a href="#" onclick="closeMenu()" style="font-size:17px;font-weight:600;color:#E8ECEF;padding:13px 4px;border-bottom:1px solid #1C2227;">Services</a>
+      <a href="#" onclick="closeMenu()" style="font-size:17px;font-weight:600;color:#E8ECEF;padding:13px 4px;border-bottom:1px solid #1C2227;">Inventory</a>
+      <a href="#" onclick="closeMenu()" style="font-size:17px;font-weight:600;color:#E8ECEF;padding:13px 4px;border-bottom:1px solid #1C2227;">About</a>
+      <a href="#" onclick="closeMenu()" style="font-size:17px;font-weight:600;color:#E8ECEF;padding:13px 4px;">Where We Serve</a>
+      <a href="tel:7134962233" style="margin-top:10px;font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;color:#38B6E4;padding:6px 4px;">(713) 496-2233</a>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero-pad px" style="position:relative;padding:84px 64px 78px;overflow:hidden;background:radial-gradient(120% 130% at 78% 18%, #16222B 0%, #0E1215 56%);">
+    <img src="assets/gear-cyan.png" alt="" style="position:absolute;left:-120px;top:50%;transform:translateY(-50%);height:560px;opacity:.10;">
+    <div class="hero" style="position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;">
+      <div>
+        <div style="display:inline-flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:#38B6E4;margin-bottom:26px;">
+          <span style="width:8px;height:8px;border-radius:50%;background:#38B6E4;box-shadow:0 0 12px #38B6E4;"></span>Liquid Handler Service &amp; Support
+        </div>
+        <h1 class="h1" style="font-family:'Saira',sans-serif;font-size:64px;line-height:.98;font-weight:700;letter-spacing:-.02em;margin:0 0 24px;color:#fff;">Keep your lab equipment running its best.</h1>
+        <p style="font-size:19px;line-height:1.6;color:#9DA7AF;margin:0 0 36px;max-width:520px;">Precision service, repair and programming for automated liquid handlers and extraction robots — backed by a full parts inventory and 19 years on the bench.</p>
+        <div class="hero-cta" style="display:flex;align-items:center;gap:14px;">
+          <a href="#" style="display:inline-flex;align-items:center;justify-content:center;background:#38B6E4;color:#06121A;font-size:16px;font-weight:700;padding:17px 30px;border-radius:5px;">Request Service →</a>
+          <a href="tel:7134962233" style="display:inline-flex;align-items:center;justify-content:center;border:1.5px solid #313A41;color:#E8ECEF;font-size:16px;font-weight:600;padding:16px 26px;border-radius:5px;">Call (713) 496-2233</a>
+        </div>
+      </div>
+      <div style="border:1px solid #283038;border-radius:12px;background:rgba(20,26,31,.6);overflow:hidden;">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #232A31;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6F7B84;">
+          <span>Service Profile</span><span style="color:#38B6E4;">● ONLINE</span>
+        </div>
+        <div style="padding:8px 20px;">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid #1C232A;"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;color:#7C868E;">EXPERIENCE</span><span style="font-family:'Saira',sans-serif;font-size:24px;font-weight:700;color:#fff;">19+ YEARS</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid #1C232A;"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;color:#7C868E;">PARTS SHIPPING</span><span style="font-family:'Saira',sans-serif;font-size:24px;font-weight:700;color:#fff;">SAME&#8209;DAY</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;border-bottom:1px solid #1C232A;"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;color:#7C868E;">BASED IN</span><span style="font-family:'Saira',sans-serif;font-size:24px;font-weight:700;color:#fff;">HOUSTON, TX</span></div>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;padding:16px 0;"><span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;color:#7C868E;">SUPPORT HRS</span><span style="font-family:'Saira',sans-serif;font-size:24px;font-weight:700;color:#fff;">M–F 8–6:30</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Instrument marquee -->
+  <div class="marq px" style="display:flex;align-items:center;gap:48px;flex-wrap:wrap;padding:24px 64px;border-top:1px solid #20262C;border-bottom:1px solid #20262C;background:#0B0F12;">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5C666E;white-space:nowrap;">Specialists on</span>
+    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:16px 44px;font-family:'Saira',sans-serif;font-size:20px;font-weight:600;letter-spacing:.01em;color:#4D575F;">
+      <span>HAMILTON®</span><span>THERMO SCIENTIFIC™</span><span>TECAN®</span><span>KINGFISHER™ FLEX</span>
+    </div>
+  </div>
+
+  <!-- Equipment list -->
+  <div class="px" style="padding:74px 64px 24px;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#38B6E4;margin-bottom:12px;">What we service</div>
+    <h2 class="h2" style="font-family:'Saira',sans-serif;font-size:40px;font-weight:700;letter-spacing:-.01em;margin:0 0 34px;color:#fff;">Instruments we keep online</h2>
+    <div style="border-top:1px solid #20262C;">
+      <a href="#" class="erow" style="display:grid;grid-template-columns:60px 1fr auto auto;align-items:center;gap:28px;padding:26px 8px;border-bottom:1px solid #20262C;color:#E8ECEF;">
+        <span class="erow-idx" style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#5C666E;">01</span>
+        <div style="display:flex;align-items:center;gap:22px;">
+          <div style="width:88px;height:60px;border-radius:6px;background:repeating-linear-gradient(135deg,#191F25 0 9px,#11161A 9px 18px);flex-shrink:0;"></div>
+          <span style="font-family:'Saira',sans-serif;font-size:24px;font-weight:600;">Hamilton® STAR™</span>
+        </div>
+        <span class="erow-spec" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7C868E;letter-spacing:.03em;">CONTRACTS · PM · REPAIR · PROGRAMMING · TRAINING · LOGISTICS</span>
+        <span style="color:#38B6E4;font-size:22px;">→</span>
+      </a>
+      <a href="#" class="erow" style="display:grid;grid-template-columns:60px 1fr auto auto;align-items:center;gap:28px;padding:26px 8px;border-bottom:1px solid #20262C;color:#E8ECEF;">
+        <span class="erow-idx" style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#5C666E;">02</span>
+        <div style="display:flex;align-items:center;gap:22px;">
+          <div style="width:88px;height:60px;border-radius:6px;background:repeating-linear-gradient(135deg,#191F25 0 9px,#11161A 9px 18px);flex-shrink:0;"></div>
+          <span style="font-family:'Saira',sans-serif;font-size:24px;font-weight:600;">Thermo QuantStudio™</span>
+        </div>
+        <span class="erow-spec" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7C868E;letter-spacing:.03em;">CONTRACTS · PM · REPAIR · PROGRAMMING · TRAINING</span>
+        <span style="color:#38B6E4;font-size:22px;">→</span>
+      </a>
+      <a href="#" class="erow" style="display:grid;grid-template-columns:60px 1fr auto auto;align-items:center;gap:28px;padding:26px 8px;border-bottom:1px solid #20262C;color:#E8ECEF;">
+        <span class="erow-idx" style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#5C666E;">03</span>
+        <div style="display:flex;align-items:center;gap:22px;">
+          <div style="width:88px;height:60px;border-radius:6px;background:repeating-linear-gradient(135deg,#191F25 0 9px,#11161A 9px 18px);flex-shrink:0;"></div>
+          <span style="font-family:'Saira',sans-serif;font-size:24px;font-weight:600;">Thermo KingFisher™ Flex</span>
+        </div>
+        <span class="erow-spec" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7C868E;letter-spacing:.03em;">CONTRACTS · PM · REPAIR · PROGRAMMING · TRAINING</span>
+        <span style="color:#38B6E4;font-size:22px;">→</span>
+      </a>
+      <a href="#" class="erow" style="display:grid;grid-template-columns:60px 1fr auto auto;align-items:center;gap:28px;padding:26px 8px;border-bottom:1px solid #20262C;color:#E8ECEF;">
+        <span class="erow-idx" style="font-family:'IBM Plex Mono',monospace;font-size:13px;color:#5C666E;">04</span>
+        <div style="display:flex;align-items:center;gap:22px;">
+          <div style="width:88px;height:60px;border-radius:6px;background:repeating-linear-gradient(135deg,#191F25 0 9px,#11161A 9px 18px);flex-shrink:0;"></div>
+          <span style="font-family:'Saira',sans-serif;font-size:24px;font-weight:600;">Tecan Evo™</span>
+        </div>
+        <span class="erow-spec" style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#7C868E;letter-spacing:.03em;">CONTRACTS · PM · REPAIR · PROGRAMMING · TRAINING</span>
+        <span style="color:#38B6E4;font-size:22px;">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Services grid -->
+  <div class="px" style="padding:64px 64px 74px;">
+    <div class="svc" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+      <div style="border-top:2px solid #38B6E4;background:#13191E;border-radius:0 0 10px 10px;padding:26px 24px 30px;"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C666E;margin-bottom:14px;">01</div><h3 style="font-family:'Saira',sans-serif;font-size:21px;font-weight:600;margin:0 0 8px;color:#fff;">Service Contracts</h3><p style="font-size:14px;line-height:1.55;color:#8A949C;margin:0;">Coverage that keeps your automation under warranty and ready.</p></div>
+      <div style="border-top:2px solid #38B6E4;background:#13191E;border-radius:0 0 10px 10px;padding:26px 24px 30px;"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C666E;margin-bottom:14px;">02</div><h3 style="font-family:'Saira',sans-serif;font-size:21px;font-weight:600;margin:0 0 8px;color:#fff;">Preventative Maintenance</h3><p style="font-size:14px;line-height:1.55;color:#8A949C;margin:0;">Scheduled care that catches failures before they cost you a run.</p></div>
+      <div style="border-top:2px solid #38B6E4;background:#13191E;border-radius:0 0 10px 10px;padding:26px 24px 30px;"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C666E;margin-bottom:14px;">03</div><h3 style="font-family:'Saira',sans-serif;font-size:21px;font-weight:600;margin:0 0 8px;color:#fff;">Repair</h3><p style="font-size:14px;line-height:1.55;color:#8A949C;margin:0;">Fast diagnosis and parts on hand to get instruments back online.</p></div>
+      <div style="border-top:2px solid #38B6E4;background:#13191E;border-radius:0 0 10px 10px;padding:26px 24px 30px;"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C666E;margin-bottom:14px;">04</div><h3 style="font-family:'Saira',sans-serif;font-size:21px;font-weight:600;margin:0 0 8px;color:#fff;">Programming</h3><p style="font-size:14px;line-height:1.55;color:#8A949C;margin:0;">Method development and deck programming tuned to your assays.</p></div>
+      <div style="border-top:2px solid #38B6E4;background:#13191E;border-radius:0 0 10px 10px;padding:26px 24px 30px;"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C666E;margin-bottom:14px;">05</div><h3 style="font-family:'Saira',sans-serif;font-size:21px;font-weight:600;margin:0 0 8px;color:#fff;">Training</h3><p style="font-size:14px;line-height:1.55;color:#8A949C;margin:0;">Get your team confident on the instrument and its software.</p></div>
+      <div style="border-top:2px solid #38B6E4;background:#13191E;border-radius:0 0 10px 10px;padding:26px 24px 30px;"><div style="font-family:'IBM Plex Mono',monospace;font-size:12px;color:#5C666E;margin-bottom:14px;">06</div><h3 style="font-family:'Saira',sans-serif;font-size:21px;font-weight:600;margin:0 0 8px;color:#fff;">Logistics</h3><p style="font-size:14px;line-height:1.55;color:#8A949C;margin:0;">De-install, crating and shipping handled end to end.</p></div>
+    </div>
+  </div>
+
+  <!-- About -->
+  <div class="about px" style="display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding:0 64px 80px;">
+    <div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#38B6E4;margin-bottom:14px;">About Nugget Scientific</div>
+      <h2 class="h2" style="font-family:'Saira',sans-serif;font-size:40px;font-weight:700;letter-spacing:-.01em;line-height:1.04;margin:0 0 18px;color:#fff;">Quality, response time, and customer service.</h2>
+      <p style="font-size:17px;line-height:1.65;color:#9DA7AF;margin:0;">We service, upgrade, sell, program and repair liquid handlers and extraction robots. We keep a full inventory of parts and equipment that can ship — in many cases — the same business day, backed by over 19 years of industry experience.</p>
+    </div>
+    <div class="media" style="position:relative;height:340px;border-radius:12px;overflow:hidden;background:repeating-linear-gradient(135deg,#191F25 0 12px,#11161A 12px 24px);border:1px solid #232A31;display:flex;align-items:flex-end;padding:18px;">
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5C666E;">parts inventory / lab automation</span>
+    </div>
+  </div>
+
+  <!-- CTA band -->
+  <div class="px" style="position:relative;padding:72px 64px;text-align:center;background:linear-gradient(180deg,#101519,#0B0F12);border-top:1px solid #20262C;overflow:hidden;">
+    <img src="assets/gear-cyan.png" alt="" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:420px;opacity:.06;">
+    <div style="position:relative;">
+      <h2 class="cta-h" style="font-family:'Saira',sans-serif;font-size:46px;font-weight:700;letter-spacing:-.01em;color:#fff;margin:0 0 14px;">When you call, we'll be there to help.</h2>
+      <p style="font-size:18px;color:#9DA7AF;margin:0 0 30px;">Tell us what's down — we'll get you a plan and a quote.</p>
+      <a href="#" style="display:inline-flex;align-items:center;background:#38B6E4;color:#06121A;font-size:17px;font-weight:700;padding:18px 38px;border-radius:6px;">Request Service →</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="px" style="background:#090C0E;border-top:1px solid #20262C;padding:54px 64px 40px;">
+    <div class="foot" style="display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px;margin-bottom:40px;">
+      <div>
+        <img src="assets/logo-white.png" alt="Nugget Scientific" style="height:50px;width:auto;margin-bottom:18px;display:block;">
+        <p style="font-size:14px;line-height:1.6;color:#7C868E;margin:0;max-width:280px;">Service, repair, programming and parts for automated liquid handlers and extraction robots.</p>
+      </div>
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5C666E;margin-bottom:14px;">Contact</div>
+        <div style="font-size:14px;line-height:2;color:#B6BEC5;">Info@NuggetScientific.com<br>(713) 496-2233<br>5622 Edgemoor Dr<br>Houston, TX 77081</div>
+      </div>
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5C666E;margin-bottom:14px;">Quick Links</div>
+        <div style="display:flex;flex-direction:column;gap:9px;font-size:14px;"><a href="#" style="color:#B6BEC5;">Inventory</a><a href="#" style="color:#B6BEC5;">Request Service</a><a href="#" style="color:#B6BEC5;">Where We Serve</a><a href="#" style="color:#B6BEC5;">About Us</a></div>
+      </div>
+      <div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5C666E;margin-bottom:14px;">Hours</div>
+        <div style="font-size:14px;line-height:1.9;color:#B6BEC5;">Mon–Fri<br>8:00 am – 6:30 pm CST</div>
+      </div>
+    </div>
+    <div class="foot-bottom" style="border-top:1px solid #20262C;padding-top:22px;display:flex;justify-content:space-between;font-size:12.5px;color:#5C666E;">
+      <span>© 2026 Nugget Scientific. All rights reserved.</span>
+      <span>Houston, TX · USA</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function toggleMenu(){
+    var m = document.getElementById('mobileMenu');
+    m.style.display = (m.style.display === 'none' || m.style.display === '') ? 'block' : 'none';
+  }
+  function closeMenu(){
+    document.getElementById('mobileMenu').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
